@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-07T20:36:46.145Z",
+        "reason": "assistant: Inter is the body face paired with Montserrat display per the Denvya brand handoff; pre-existing choice, not part of this change"
+      }
+    ]
+  }
+}
