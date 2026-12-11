@@ -1,14 +1,14 @@
 import { asset } from "@/lib/utils";
 
 const cols = [
-  { h: "Explore", items: ["ARC One", "Technology", "Denvya Connect", "Oral Wellness", "Our Science"] },
+  { h: "Explore", items: ["ORYN-1", "Technology", "Denvya Connect", "Oral Wellness", "Our Science"] },
   { h: "Company", items: ["Our Story", "Contact", "Support"] },
   { h: "Legal", items: ["Privacy Policy", "Terms", "Cookie Preferences", "Accessibility"] },
 ];
 
 export default function Footer() {
   return (
-    <footer data-theme="dark" className="bg-navy-deep text-white">
+    <footer data-theme="dark" className="bg-graphite text-white">
       <div className="container-x py-20">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -37,7 +37,7 @@ export default function Footer() {
 
         <div className="mt-16 rounded-2xl bg-white/[0.04] p-7">
           <p className="max-w-4xl text-[12.5px] leading-relaxed text-white/45">
-            ARC One is currently in development. Product images may represent concepts. Features, specifications, performance and availability are subject to change following engineering verification, testing and applicable regulatory requirements. Denvya Connect and the AI Coach are planned features and are not intended to diagnose dental conditions or replace a dentist's advice.
+            ORYN-1 is currently in development. Product images may represent concepts. Features, specifications, performance and availability are subject to change following engineering verification, testing and applicable regulatory requirements. Denvya Connect and the AI Coach are planned features and are not intended to diagnose dental conditions or replace a dentist's advice.
           </p>
           <div className="mt-8 flex flex-col gap-3 text-[13px] text-white/50 sm:flex-row sm:items-center sm:justify-between">
             <span>© 2026 Denvya Technologies Private Limited. All rights reserved.</span>

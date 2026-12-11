@@ -6,6 +6,8 @@ export type DeviceMode = {
   led: string;
   ring: string;
   description: string;
+  /** What the routine is designed around. Concepts under evaluation, not treatment claims. */
+  reasons: string[];
 };
 
 export const MODES: DeviceMode[] = [
@@ -17,6 +19,7 @@ export const MODES: DeviceMode[] = [
     led: "#ffb45c",
     ring: "#12ccff",
     description: "Balanced warm light and steady movement for the everyday routine.",
+    reasons: ["The everyday morning and evening routine", "Steady guided movement", "Consistent full-arch coverage"],
   },
   {
     id: "clean",
@@ -26,6 +29,7 @@ export const MODES: DeviceMode[] = [
     led: "#5fe6ff",
     ring: "#12ccff",
     description: "Full-arch contact with the controlled movement programme under evaluation.",
+    reasons: ["A deeper cleaning cycle", "Plaque-removal assessment in progress", "Controlled movement across every surface"],
   },
   {
     id: "whiten",
@@ -35,6 +39,7 @@ export const MODES: DeviceMode[] = [
     led: "#f8f4ec",
     ring: "#f1ede4",
     description: "A cool white cycle concept paired with a longer guided session.",
+    reasons: ["Surface-stain routine concept", "Longer guided session", "Cool white light cycle"],
   },
   {
     id: "gum",
@@ -44,6 +49,7 @@ export const MODES: DeviceMode[] = [
     led: "#ff8da6",
     ring: "#ff8da6",
     description: "Softer pressure guidance designed around tissue comfort.",
+    reasons: ["Gum massage", "Gum sensitivity and discomfort", "Gum-health awareness"],
   },
   {
     id: "night",
@@ -53,5 +59,6 @@ export const MODES: DeviceMode[] = [
     led: "#7b8cff",
     ring: "#7b8cff",
     description: "A quiet evening cycle with a dimmed display and lower light.",
+    reasons: ["Food lodgement after evening meals", "Dimmed display and softer light", "A calm end to the day"],
   },
 ];

@@ -101,13 +101,13 @@ export default function Hero() {
             ))}
           </h1>
           <p data-r className="mt-5 max-w-[48ch] text-pretty text-[16px] leading-relaxed text-slate sm:text-lg">
-            Introducing Denvya ARC One, a new approach to oral-care technology. <span className="hidden sm:inline">A U-shaped brushing architecture, thoughtful industrial design and an intelligent connected experience, designed to make everyday care more intuitive, informed and comfortable.</span>
+            Introducing Denvya ORYN-1, a new approach to oral-care technology. <span className="hidden sm:inline">A U-shaped brushing architecture, thoughtful industrial design and an intelligent connected experience, designed to make everyday care more intuitive, informed and comfortable.</span>
             <span className="sm:hidden">A U-shaped brushing architecture, thoughtful design and an intelligent connected experience.</span>
           </p>
           <div data-r className="mt-7 flex flex-wrap items-center gap-4">
             <Magnetic>
-              <ButtonLink href="#arc-one">
-                Discover ARC One
+              <ButtonLink href="#oryn-1">
+                Discover ORYN-1
                 <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5" />
               </ButtonLink>
             </Magnetic>
@@ -119,7 +119,7 @@ export default function Hero() {
           </div>
           <div data-r className="mt-5 flex items-center gap-2 text-[12px] text-navy/70 lg:hidden">
             <MousePointer2 size={13} strokeWidth={1.8} />
-            Tap the device to change mode. ARC One is in development and shown as a concept.
+            Tap the device to change mode. ORYN-1 is in development and shown as a concept.
           </div>
           <div data-r className="mt-8 hidden flex-col gap-3 lg:flex">
             <ModeSwitch />
@@ -133,7 +133,7 @@ export default function Hero() {
       </div>
       <div className="container-x hidden shrink-0 items-end justify-between gap-4 pb-6 pt-4 lg:flex">
         <p className="max-w-md text-[12.5px] leading-relaxed text-mist">
-          ARC One is in development. The model and its interface are concepts. Features, specifications and availability are subject to change following engineering verification and testing.
+          ORYN-1 is in development. The model and its interface are concepts. Features, specifications and availability are subject to change following engineering verification and testing.
         </p>
         <div className="pointer-events-none flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-navy/10 bg-white/70 px-3 py-1.5 text-[12px] text-navy/70 backdrop-blur-sm">
           <MousePointer2 size={13} strokeWidth={1.8} />

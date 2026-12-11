@@ -61,7 +61,7 @@ export function useChoreography() {
         for (const k of KEYS) base[k] = m.from[k] + (m.to[k] - m.from[k]) * e;
       }
       if (base) Object.assign(target, base);
-      const f = 1 - Math.exp(-(dtMs / 1000) * 9);
+      const f = 1 - Math.exp(-(dtMs / 1000) * 5.5);
       for (const k of KEYS) pose[k] += (target[k] - pose[k]) * f;
     };
 
@@ -98,31 +98,22 @@ export function useChoreography() {
         const bars = gsap.utils.toArray<HTMLElement>("[data-bar]", features);
         if (desktop) {
           gsap.set(steps, { opacity: 0, y: 40 });
-          gsap.set(steps[0], { opacity: 1, y: 0 });
           const tl = gsap.timeline({
-            scrollTrigger: { trigger: features, start: "top top", end: "+=280%", pin: true, scrub: 0.8, anticipatePin: 1 },
+            scrollTrigger: { trigger: features, start: "top top", end: "+=280%", pin: true, scrub: 1.2, anticipatePin: 1 },
           });
-          const counter = { v: 0 };
+          const bullets = steps.map((step) => gsap.utils.toArray<HTMLElement>("[data-bullet]", step));
+          gsap.set(bullets.flat(), { opacity: 0, x: -18 });
+          // the first step waits until the device has crossed from the hero to the left
           tl.to(bars[0], { scaleX: 1, duration: 1, ease: "none" }, 0)
+            .to(steps[0], { opacity: 1, y: 0, duration: 0.3 }, 0.55)
+            .to(bullets[0], { opacity: 1, x: 0, duration: 0.25, stagger: 0.12 }, 0.7)
             .to(steps[0], { opacity: 0, y: -40, duration: 0.35 }, 0.95)
             .to(steps[1], { opacity: 1, y: 0, duration: 0.35 }, 1.25)
+            .to(bullets[1], { opacity: 1, x: 0, duration: 0.25, stagger: 0.12 }, 1.45)
             .to(bars[1], { scaleX: 1, duration: 1, ease: "none" }, 1)
-            .fromTo(
-              counter,
-              { v: 0 },
-              {
-                v: 1,
-                duration: 0.7,
-                ease: "none",
-                onStart: () => setPercentOverride(0),
-                onUpdate: () => setPercentOverride(Math.round(counter.v * 98)),
-                onComplete: () => setPercentOverride(null),
-                onReverseComplete: () => setPercentOverride(null),
-              },
-              1.3,
-            )
             .to(steps[1], { opacity: 0, y: -40, duration: 0.35 }, 1.95)
             .to(steps[2], { opacity: 1, y: 0, duration: 0.35 }, 2.25)
+            .to(bullets[2], { opacity: 1, x: 0, duration: 0.25, stagger: 0.12 }, 2.45)
             .to(bars[2], { scaleX: 1, duration: 1, ease: "none" }, 2)
             .to({}, { duration: 0.3 });
           const total = tl.duration();
@@ -133,21 +124,11 @@ export function useChoreography() {
           at(1, 1.8, "f1", "f2");
           at(2, 2.8, "f2", "f3");
         } else {
-          steps.forEach((step, i) => segment(step, "top 85%", "top 25%", to(i === 0 ? "hero" : `f${i}`), to(`f${i + 1}`)));
-          if (steps[1]) {
-            const counter = { v: 0 };
-            gsap.fromTo(
-              counter,
-              { v: 0 },
-              {
-                v: 1,
-                ease: "none",
-                onUpdate: () => setPercentOverride(Math.round(counter.v * 98)),
-                onComplete: () => setPercentOverride(null),
-                scrollTrigger: { trigger: steps[1], start: "top 70%", end: "center 40%", scrub: true },
-              },
-            );
-          }
+          steps.forEach((step, i) => {
+            segment(step, "top 85%", "top 25%", to(i === 0 ? "hero" : `f${i}`), to(`f${i + 1}`));
+            const list = step.querySelector("[data-bullets]");
+            if (list) gsap.from(list.children, { opacity: 0, x: -18, duration: 0.6, stagger: 0.12, ease: "power3.out", scrollTrigger: { trigger: list, start: "top 85%" } });
+          });
         }
       }
 
@@ -181,12 +162,25 @@ export function useChoreography() {
           const tween = gsap.to(track, {
             x: () => -dist(),
             ease: "none",
-            scrollTrigger: { trigger: tech, start: "top top", end: () => `+=${dist() + 400}`, pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true },
+            scrollTrigger: { trigger: tech, start: "top top", end: () => `+=${dist() + 400}`, pin: true, scrub: 1.2, anticipatePin: 1, invalidateOnRefresh: true },
           });
           techSpin = tween.scrollTrigger!;
         } else {
           techSpin = ScrollTrigger.create({ trigger: tech, start: "top 60%", end: "bottom top" });
         }
+      }
+
+      // connect: the display counts up to the routine's figure as the screen close-up arrives
+      const connect = document.querySelector<HTMLElement>("#connect");
+      if (connect) {
+        ScrollTrigger.create({
+          trigger: connect,
+          start: "top 80%",
+          end: "top 15%",
+          onUpdate: (self) => setPercentOverride(Math.round(self.progress * 98)),
+          onLeave: () => setPercentOverride(null),
+          onLeaveBack: () => setPercentOverride(null),
+        });
       }
 
       // product image reveal and parallax
@@ -214,7 +208,7 @@ export function useChoreography() {
 
       // every data-reveal block slides up as it enters
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
-        gsap.from(el, { y: 36, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } });
+        gsap.from(el, { y: 36, opacity: 0, duration: 1.3, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } });
       });
 
       // generic poses: one explicit move per section, chained in page order so every move knows

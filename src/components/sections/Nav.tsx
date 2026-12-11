@@ -6,9 +6,10 @@ import { cn } from "@/lib/utils";
 import { ButtonLink } from "@/components/ui/Button";
 
 const links = [
-  { href: "#arc-one", label: "ARC One" },
+  { href: "#oryn-1", label: "ORYN-1" },
   { href: "#technology", label: "Technology" },
   { href: "#connect", label: "Connect" },
+  { href: "#about", label: "About" },
   { href: "#science", label: "Our Science" },
 ];
 
@@ -61,7 +62,7 @@ export default function Nav() {
               : "border-b border-navy/8 bg-ivory/85 backdrop-blur-md",
         )}
       >
-        <div ref={bar} className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-cyan" aria-hidden />
+        <div ref={bar} className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-champagne" aria-hidden />
         <div className="container-x flex h-[72px] items-center justify-between">
           <Logo light={dark} />
           <nav className="hidden items-center gap-9 md:flex" aria-label="Primary">

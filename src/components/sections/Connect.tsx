@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Bell, Bluetooth, Brain, CalendarCheck, Lock } from "lucide-react";
+import { Bell, Brain, CalendarCheck, Lock, Wifi } from "lucide-react";
 import { Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { useDevice } from "@/lib/device-context";
 import { greetingForNow } from "@/lib/utils";
@@ -17,12 +17,12 @@ const week = [
 function Phone() {
   const { name, mode } = useDevice();
   return (
-    <div className="relative mx-auto w-[300px] rounded-[44px] border border-navy/15 bg-navy p-3 shadow-[0_40px_80px_-30px_rgba(11,28,79,0.45)]">
+    <div className="relative mx-auto w-[300px] rounded-[44px] border border-navy/15 bg-navy p-3 shadow-[0_40px_80px_-30px_rgba(23,23,23,0.45)]">
       <div className="rounded-[34px] bg-ivory p-5 text-navy">
         <div className="flex items-center justify-between text-[11px] text-slate">
           <span>9:41</span>
           <span className="flex items-center gap-1">
-            <Bluetooth size={11} /> ARC One
+            <Wifi size={11} /> ORYN-1
           </span>
         </div>
         <p className="mt-5 text-[13px] text-slate">{greetingForNow()}</p>
@@ -31,7 +31,7 @@ function Phone() {
         <div className="mt-5 rounded-2xl bg-white p-4">
           <div className="flex items-center justify-between">
             <span className="text-[12px] font-medium text-slate">This week</span>
-            <span className="text-[12px] font-medium" style={{ color: "#0b1c4f" }}>
+            <span className="text-[12px] font-medium" style={{ color: "#171717" }}>
               12 of 14 sessions
             </span>
           </div>
@@ -49,7 +49,7 @@ function Phone() {
                   />
                   <motion.span
                     className="block w-full rounded-sm"
-                    style={{ background: w.pm ? "#0b1c4f" : "#eae5da" }}
+                    style={{ background: w.pm ? "#171717" : "#eae5da" }}
                     initial={{ height: 0 }}
                     whileInView={{ height: 28 }}
                     viewport={{ once: true }}
@@ -72,7 +72,7 @@ function Phone() {
 
         <div className="mt-3 rounded-2xl bg-navy p-4 text-white">
           <div className="flex items-center gap-2 text-[12px] font-medium">
-            <Brain size={14} className="text-cyan" /> AI Coach
+            <Brain size={14} className="text-champagne" /> AI Coach
           </div>
           <p className="mt-2 text-[12.5px] leading-relaxed text-white/80">
             Your morning sessions were consistent this week. Wednesday evening was missed. A reminder at 9:30 pm could help.
@@ -98,22 +98,23 @@ const coach = ["Personalised habit summaries", "Brushing consistency insights", 
 
 export default function Connect() {
   return (
-    <section id="connect" data-pose="offLeft" className="container-x py-20 sm:py-24">
-      <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-12">
-        <div className="order-2 lg:order-1 lg:col-span-5">
-          <div data-parallax="50">
+    <section id="connect" data-pose="connect" className="container-x py-24 sm:py-32 lg:py-40">
+      <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-8">
+        {/* On desktop the left half is reserved for the ORYN-1 screen close-up (3D stage), with the phone mock sitting beside it. */}
+        <div className="order-2 lg:order-1 lg:col-span-7 lg:self-stretch">
+          <div className="lg:sticky lg:top-[calc(50vh-290px)] lg:ml-auto lg:mr-4 lg:w-[300px]">
             <Phone />
           </div>
         </div>
-        <div className="order-1 lg:order-2 lg:col-span-7 lg:pl-8">
-          <h2 data-reveal className="display-lg max-w-[14ch] text-balance font-semibold">
+        <div className="order-1 lg:order-2 lg:col-span-5">
+          <h2 data-reveal className="display-md max-w-[14ch] text-balance font-semibold">
             Your routine. Your insights. Your progress.
           </h2>
           <p data-reveal className="mt-6 max-w-[56ch] text-lg leading-relaxed text-slate">
             Your oral-care habits are part of your everyday life. Denvya Connect is being developed to bring your brushing activity into one organised and accessible digital experience, with a planned AI Coach that makes oral-care information easier to understand.
           </p>
 
-          <Stagger className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <Stagger className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
             <StaggerItem className="rounded-2xl bg-white p-6">
               <h3 className="flex items-center gap-2 font-display text-xl font-semibold tracking-tight">
                 <CalendarCheck size={18} strokeWidth={1.6} /> Oral Wellness Journal
@@ -121,7 +122,7 @@ export default function Connect() {
               <ul className="mt-5 space-y-3 text-[15px] text-slate">
                 {journal.map((j) => (
                   <li key={j} className="flex items-start gap-3">
-                    <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-cyan" />
+                    <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-champagne" />
                     {j}
                   </li>
                 ))}
@@ -134,7 +135,7 @@ export default function Connect() {
               <ul className="mt-5 space-y-3 text-[15px] text-slate">
                 {coach.map((j) => (
                   <li key={j} className="flex items-start gap-3">
-                    <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-cyan" />
+                    <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-champagne" />
                     {j}
                   </li>
                 ))}

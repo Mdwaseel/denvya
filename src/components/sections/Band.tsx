@@ -5,7 +5,7 @@ const items = ["Thoughtful Engineering", "Intelligent Experiences", "Human-Centr
 
 export default function Band() {
   return (
-    <section data-theme="dark" className="border-y border-navy/10 bg-navy py-6 text-white" aria-label="Brand principles">
+    <section data-theme="dark" className="border-y border-navy/10 bg-graphite py-6 text-white" aria-label="Brand principles">
       <Marquee>
         {items.map((t) => (
           <div key={t} className="flex items-center gap-10 pr-10">

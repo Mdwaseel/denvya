@@ -11,17 +11,17 @@ const details = [
   ["Minimal controls", "Pick it up, choose a routine, follow the guidance."],
   ["Compact display", "Essential information without unnecessary interaction."],
   ["Portable charging", "A charging approach planned around everyday travel."],
-  ["Connected by design", "Sensor-based activity and Bluetooth to Denvya Connect."],
+  ["Connected by design", "Sensor-based activity and Wi-Fi connectivity to Denvya Connect."],
 ];
 
 export default function Product() {
   return (
-    <section data-product data-pose="offRight" className="relative bg-linen py-20 sm:py-24">
+    <section data-product data-pose="offRight" className="relative bg-linen py-24 sm:py-32 lg:py-40">
       <div className="container-x grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-6">
           <div data-frame className="relative aspect-[3/4] overflow-hidden rounded-[28px] bg-sand will-change-[clip-path,transform]">
-            <img src={asset("brand/arc-one-render.webp")} alt="Concept render of Denvya ARC One standing on a stone surface" className="absolute inset-0 h-[114%] w-full object-cover" loading="lazy" />
-            <span className="absolute left-5 top-5 rounded-full bg-white/85 px-3 py-1.5 text-[12px] font-medium text-navy backdrop-blur-sm">Concept render</span>
+            <img src={asset("brand/oryn-1-render.webp")} alt="Concept render of Denvya ORYN-1 standing on a marble surface" className="absolute inset-0 h-[114%] w-full object-cover" loading="lazy" />
+            <span className="absolute left-5 top-5 rounded-md bg-white/85 px-3 py-1.5 text-[12px] font-medium text-navy backdrop-blur-sm">Concept render</span>
           </div>
         </div>
 
@@ -30,7 +30,7 @@ export default function Product() {
             An entirely new perspective on your daily routine.
           </h2>
           <p data-reveal className="mt-6 max-w-[52ch] text-lg leading-relaxed text-slate">
-            A U-shaped brushing concept. A refined handheld design. An intelligent digital experience. ARC One represents our vision of bringing oral-care technology and thoughtful product design together.
+            A U-shaped brushing concept. A refined handheld design. An intelligent digital experience. ORYN-1 represents our vision of bringing oral-care technology and thoughtful product design together.
           </p>
 
           <Stagger className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2" gap={0.06}>

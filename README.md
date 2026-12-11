@@ -1,6 +1,6 @@
 # Denvya landing page
 
-Pre-launch landing page for Denvya Technologies Private Limited and the ARC One concept.
+Pre-launch landing page for Denvya Technologies Private Limited and the ORYN-1 concept.
 Vite, React, TypeScript, Tailwind v4, three.js (React Three Fiber), GSAP ScrollTrigger, Lenis and Framer Motion.
 
 ## Run locally
@@ -34,6 +34,10 @@ Or from the terminal:
 npm i -g vercel
 vercel
 ```
+
+## Meta Pixel
+
+Set `VITE_META_PIXEL_ID` (see `.env.example`) in Vercel's environment variables and redeploy. The pixel loads only when the id is present and fires `PageView` on load and `Lead` on a waitlist submission.
 
 ## Notes
 

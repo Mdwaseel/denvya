@@ -13,7 +13,7 @@ export default function Modes() {
           <div className="rounded-2xl bg-ivory/85 p-6 backdrop-blur-md lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
             <h2 className="display-lg max-w-[12ch] text-balance font-semibold">Five routines. One ritual.</h2>
             <p className="mt-5 max-w-[48ch] text-base leading-relaxed text-slate">
-              The planned ARC One experience keeps interaction simple. Each routine sets the light, the guidance and what the display shows. Scroll to move through them.
+              The planned ORYN-1 experience keeps interaction simple. Each routine exists for a reason, sets the light and the guidance, and changes what the display shows. Scroll to move through them.
             </p>
 
             <ol className="mt-8 space-y-1">
@@ -23,7 +23,7 @@ export default function Modes() {
                   <li key={m.id} data-mode-item>
                     <button
                       onClick={() => setModeIndex(i)}
-                      className={cn("group flex w-full items-center gap-4 rounded-xl px-4 py-3 text-left transition-colors duration-500", active ? "bg-white" : "hover:bg-white/60")}
+                      className={cn("group flex w-full items-center gap-4 rounded-lg px-4 py-3 text-left transition-colors duration-500", active ? "bg-white" : "hover:bg-white/60")}
                     >
                       <motion.span
                         className="h-2.5 w-2.5 shrink-0 rounded-full"
@@ -49,9 +49,18 @@ export default function Modes() {
                 );
               })}
             </ol>
-            <motion.p key={modeIndex} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-6 max-w-[48ch] text-[14px] leading-relaxed text-slate">
-              {MODES[modeIndex].description} Routines are concepts under evaluation and may change.
-            </motion.p>
+            <motion.div key={modeIndex} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-6 max-w-[52ch]">
+              <p className="text-[14px] leading-relaxed text-slate">{MODES[modeIndex].description}</p>
+              <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+                {MODES[modeIndex].reasons.map((r) => (
+                  <li key={r} className="flex items-center gap-2 text-[13.5px] font-medium text-navy">
+                    <span className="h-1.5 w-1.5 rounded-full bg-champagne" />
+                    {r}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-[12.5px] text-mist">Routines are concepts under evaluation. They are not intended to diagnose or treat dental conditions.</p>
+            </motion.div>
           </div>
         </div>
       </div>

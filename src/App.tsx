@@ -10,6 +10,7 @@ import Modes from "@/components/sections/Modes";
 import Product from "@/components/sections/Product";
 import Technology from "@/components/sections/Technology";
 import Connect from "@/components/sections/Connect";
+import About from "@/components/sections/About";
 import Science from "@/components/sections/Science";
 import Faq from "@/components/sections/Faq";
 import Waitlist from "@/components/sections/Waitlist";
@@ -37,10 +38,11 @@ export default function App() {
           <Hero />
           <Features />
           <Band />
-          <Modes />
-          <Product />
           <Technology />
           <Connect />
+          <Modes />
+          <Product />
+          <About />
           <Science />
           <Faq />
           <Waitlist />

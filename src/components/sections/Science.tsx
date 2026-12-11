@@ -3,7 +3,7 @@ import { Brush, Cog, FlaskConical, HeartPulse, Ruler, ShieldCheck, type LucideIc
 import { Stagger, StaggerItem } from "@/components/ui/Reveal";
 
 const ladder: [string, string][] = [
-  ["Product concepts", "Design intent and engineering direction. Where ARC One stands today."],
+  ["Product concepts", "Design intent and engineering direction. Where ORYN-1 stands today."],
   ["Laboratory results", "Bench measurements of bristles, motion and materials under controlled conditions."],
   ["Clinical findings", "Outcomes observed with people, through appropriately designed studies."],
   ["Independently verified", "Performance confirmed by parties outside Denvya, before it is ever claimed."],
@@ -20,14 +20,14 @@ const programme: [LucideIcon, string, string][] = [
 
 function Status() {
   return (
-    <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-navy/12 bg-white px-3 py-1.5 text-[12.5px] font-medium text-navy">
+    <span className="inline-flex shrink-0 items-center gap-2 rounded-md border border-navy/12 bg-white px-3 py-1.5 text-[12.5px] font-medium text-navy">
       <span className="relative grid h-2 w-2 place-items-center">
         <motion.span
-          className="absolute inset-0 rounded-full bg-cyan"
+          className="absolute inset-0 rounded-full bg-champagne"
           animate={{ scale: [1, 2.4], opacity: [0.6, 0] }}
           transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }}
         />
-        <span className="h-2 w-2 rounded-full bg-cyan" />
+        <span className="h-2 w-2 rounded-full bg-champagne" />
       </span>
       In progress
     </span>
@@ -36,7 +36,7 @@ function Status() {
 
 export default function Science() {
   return (
-    <section id="science" data-pose="offLeft" className="relative bg-sand py-20 sm:py-24 lg:py-28">
+    <section id="science" data-pose="offRight" className="relative bg-sand py-24 sm:py-32 lg:py-40">
       <div className="container-x">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
           <h2 data-reveal className="display-lg max-w-[12ch] text-balance font-semibold lg:col-span-6">
@@ -61,8 +61,8 @@ export default function Science() {
               }
             >
               <div className="flex items-center justify-between">
-                <span className={i === 0 ? "h-2.5 w-2.5 rounded-full bg-cyan" : "h-2.5 w-2.5 rounded-full border border-navy/25"} />
-                {i === 0 && <span className="rounded-full bg-white/12 px-2.5 py-1 text-[11.5px] font-medium text-white">ARC One today</span>}
+                <span className={i === 0 ? "h-2.5 w-2.5 rounded-full bg-champagne" : "h-2.5 w-2.5 rounded-full border border-navy/25"} />
+                {i === 0 && <span className="rounded-md bg-white/12 px-2.5 py-1 text-[11.5px] font-medium text-white">ORYN-1 today</span>}
               </div>
               <div className="mt-6">
                 <h3 className={i === 0 ? "font-display text-xl font-semibold tracking-tight text-white" : "font-display text-xl font-semibold tracking-tight"}>{t}</h3>

@@ -1,23 +1,25 @@
 @import "tailwindcss";
-@import "@fontsource-variable/montserrat";
+@import "@fontsource-variable/hanken-grotesk";
 @import "@fontsource-variable/inter";
 
 @theme {
   --color-ivory: #f7f5f0;
   --color-sand: #eae5da;
   --color-linen: #f1ede4;
-  --color-navy: #0b1c4f;
-  --color-navy-deep: #07133a;
-  --color-ink: #10172e;
-  --color-slate: #4b536b;
-  --color-mist: #8b91a5;
+  /* "navy" is kept as the class name for the primary ink; its value is obsidian per the brand style table */
+  --color-navy: #171717;
+  --color-navy-deep: #202124;
+  --color-graphite: #202124;
+  --color-ink: #171717;
+  --color-slate: #4f4f54;
+  --color-mist: #8a8a90;
   --color-cyan: #12ccff;
   --color-blue: #07b4f7;
   --color-champagne: #b89b70;
   --color-champagne-light: #d9c7a4;
   --color-white: #ffffff;
 
-  --font-display: "Montserrat Variable", "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Hanken Grotesk Variable", "Neue Haas Grotesk", "Helvetica Neue", Arial, sans-serif;
   --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -61,8 +63,8 @@
   .text-balance { text-wrap: balance; }
   .text-pretty { text-wrap: pretty; }
   .wordmark { @apply font-display font-bold uppercase; letter-spacing: 0.34em; }
-  .display-xl { font-size: clamp(2.5rem, 4.6vw + 0.5rem, 4.75rem); line-height: 1; }
-  .display-lg { font-size: clamp(2.25rem, 4.6vw, 4.25rem); line-height: 1.02; }
+  .display-xl { font-size: clamp(2.5rem, 4.6vw + 0.5rem, 4.75rem); line-height: 1; letter-spacing: -0.025em; }
+  .display-lg { font-size: clamp(2.25rem, 4.6vw, 4.25rem); line-height: 1.02; letter-spacing: -0.02em; }
   .display-md { font-size: clamp(1.75rem, 3vw, 2.75rem); line-height: 1.08; }
   .hairline { @apply border-t border-navy/10; }
   .hairline-light { @apply border-t border-white/12; }
